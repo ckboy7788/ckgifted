@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>手機怎麼知道手指在哪裡？｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：手機怎麼知道手指在哪裡？。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="cp-adv-touch">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c2">回到「被吸進去的介電質」</a><p class="no">進階思考</p><h1>手機怎麼知道手指在哪裡？</h1><p class="lead">觸控螢幕的玻璃底下，藏著一格一格透明的導線。手指沒有碰到它們，隔著玻璃就能被發現。戴一般的手套不行，用香腸卻可以。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#finger">手指也是一片極板</a></li><li><a href="#grid">用格子找位置</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="finger"><header class="h1"><h2>手指也是一片極板</h2><p>多了一個電容</p></header>
+<h4>人體是導體</h4>
+<p>人的身體有很多鹽水，可以當作導體，而且很大，像接地一樣。手指靠近螢幕時，手指和玻璃底下的導線，形成一個小小的平行板電容器：</p>
+<div class="eq" id="eq-t1"><div><math display="block"><mi>C</mi><mo>=</mo><msub><mrow><mi>ε</mi></mrow><mrow><mi>r</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>ε</mi></mrow><mrow><mn>0</mn></mrow></msub><mi>A</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p>面積大約 0.5 cm²，玻璃厚 0.7 mm，<math displaystyle="true"><msub><mrow><mi>ε</mi></mrow><mrow><mi>r</mi></mrow></msub></math> 大約 7，電容大約 4 pF。導線本來的電容大約幾十 pF，晶片只要量出電容改變了一點點，就知道有手指。</p>
+<figure id="fig-touch"><div class="sim" data-sim="touch"></div><figcaption><b>圖 1</b>　手指靠近螢幕，玻璃厚 0.7 mm。<span class="do"><b>動手做</b>讓手指離開玻璃一點點，看電容剩下多少。</span></figcaption></figure>
+<h4>為什麼一定要碰到</h4>
+<p>手指離開玻璃 1 mm，中間多了一層空氣。空氣的 <math displaystyle="true"><msub><mrow><mi>ε</mi></mrow><mrow><mi>r</mi></mrow></msub></math> 只有 1，1 mm 的空氣相當於 7 mm 的玻璃，電容立刻變成不到十分之一。所以幾乎要碰到才有反應。</p>
+<p>一般的手套就像一層厚厚的空氣。觸控手套的指尖縫了導電的線，手的電荷可以走到最前面，所以可以用。香腸也是含鹽水的導體，真的有人冬天拿它來滑手機。</p>
+<div class="ex"><p class="tag">例題 1　<b>手指的電容</b></p><p>手指和玻璃接觸的面積 0.50 cm²，玻璃厚 0.70 mm，<span class="nb"><math displaystyle="true"><msub><mrow><mi>ε</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><mn>7.0</mn></math>。</span>求 (1) 電容，(2) 手指離開玻璃 1.0 mm 以後的電容。</p><p class="idea"><b>怎麼想</b>(2) 玻璃和空氣串聯。把玻璃換算成等效的空氣厚度 <math displaystyle="true"><mfrac><mrow><mn>0.70</mn></mrow><mrow><mn>7.0</mn></mrow></mfrac><mo>=</mo><mn>0.10</mn></math> mm。</p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mfrac><mrow><mn>8.85</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>12</mn></mrow></msup><mo>×</mo><mn>5.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><mrow><mn>1.0</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4.4</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>12</mn></mrow></msup></math> F，4.4 pF。</p><p>(2) 等效厚度由 0.10 變成 1.10 mm，電容剩 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>11</mn></mrow></mfrac></math>，</span>0.40 pF。</p></details></div>
+</section><section class="chap c2" id="grid"><header class="h1"><h2>用格子找位置</h2><p>兩個方向的導線</p></header>
+<p>玻璃底下有兩層透明的導線，一層直的、一層橫的。晶片依序檢查每一個交叉點的電容。手指在哪幾個交叉點附近，那裡的電容就改變。</p>
+<p>手指比格子大，會同時影響好幾個交叉點。用改變量當作權重，算出「重心」，就能知道比格子更精細的位置，也可以同時分辨好幾根手指。</p>
+<div class="warn"><b>容易弄錯的地方</b><p>螢幕上有水滴時，水也是導體，會改變電容，手機就可能誤判。所以下雨天滑手機常常會亂跳。</p></div></section>
+<p class="more"><a href="index.html#c2">讀完了，回到「被吸進去的介電質」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。參考講義：程稼夫電磁學。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-cp.js"></script><script src="../common/app.js"></script>
+</body></html>
