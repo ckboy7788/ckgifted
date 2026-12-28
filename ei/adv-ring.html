@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>會飛的鋁環｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：會飛的鋁環。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="ei-adv-ring">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c1">回到「落下的金屬環」</a><p class="no">進階思考</p><h1>會飛的鋁環</h1><p class="lead">鐵心上繞著線圈，套上一個鋁環。一接上家裡的交流電，鋁環立刻飛起來。用液態氮冰過以後，飛得更高。這和磁通量的關係，比想像的更微妙。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#phase">電流晚一點才來</a></li><li><a href="#cook">電磁爐也是這樣</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="phase"><header class="h1"><h2>電流晚一點才來</h2><p>為什麼不是來回抵銷</p></header>
+<h4>照冷次定律，應該不會飛</h4>
+<p>交流電的電流 <math displaystyle="true"><msub class="ma"><mrow><mi>I</mi></mrow><mrow><mn>1</mn></mrow></msub></math> 來回變化。磁場增加時，環的感應電流反抗它，被<strong>推開</strong>；磁場減少時，環的電流想要留住它，被<strong>吸引</strong>。如果鋁環只有電阻，推和吸的時間一樣長，平均起來是零。</p>
+<h4>自感讓電流慢半拍</h4>
+<p>鋁環自己也有電感，電流會<strong>延遲</strong>。延遲以後，推開的時間變長，吸引的時間變短，平均就是推開。</p>
+<p>延遲多少，看電感和電阻的比：</p>
+<div class="eq" id="eq-j1"><div><math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>ω</mi><mi>L</mi></mrow><mrow><mi>R</mi></mrow></mfrac></math></div><span>(1)</span></div>
+<p><math displaystyle="true"><mi>ω</mi></math> 是交流電的角頻率。平均的推力和下面的式子成正比：</p>
+<div class="eq" id="eq-j2"><div><math display="block"><mi class="mx">F</mi><mo>∝</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div><span>(2)</span></div>
+<p>電阻是零的時候延遲最多，環的電流永遠和線圈相反，整個週期都在推開。</p>
+<figure id="fig-jump"><div class="sim" data-sim="jump"></div><figcaption><b>圖 1</b>　紅線是線圈的電流，藍線是鋁環的電流，下面是推力。<span class="do"><b>動手做</b>降低電阻，看推開和吸引的面積怎麼改變。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>冰過的鋁環</b></p><p>某個鋁環在室溫 <span class="nb"><math displaystyle="true"><mi>x</mi><mo>=</mo><mn>1.0</mn></math>。</span>用液態氮冷卻以後，電阻變成七分之一，<span class="nb"><math displaystyle="true"><mi>x</mi><mo>=</mo><mn>7.0</mn></math>。</span>平均推力變成幾倍？</p><p class="idea"><b>怎麼想</b>代入兩個 <span class="nb"><math displaystyle="true"><mi>x</mi></math>，</span>再相除。</p><details><summary>看解答</summary><p>室溫：<span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>0.50</mn></math>。</span></p><p>冷卻以後：<span class="nb"><math displaystyle="true"><mfrac><mrow><mn>49</mn></mrow><mrow><mn>50</mn></mrow></mfrac><mo>=</mo><mn>0.98</mn></math>。</span></p><p>推力大約是 2 倍，所以飛得更高。</p></details></div>
+<div class="note"><b></b><p>如果鋁環有一個缺口，電流不能繞一圈，就完全不會飛。</p></div>
+</section><section class="chap c2" id="cook"><header class="h1"><h2>電磁爐也是這樣</h2><p>讓鍋子自己發熱</p></header>
+<p>電磁爐的面板底下是一個線圈，電流每秒來回幾萬次。改變的磁場在鍋底產生繞圈圈的電流，讓鍋子自己發熱，爐面反而不太熱。</p>
+<p>鍋子要用鐵的。鐵會把磁場變強，電流也會集中在很薄的表面，電阻比較大，發熱比較多。鋁鍋和銅鍋的電阻太小，電流雖然大，發熱卻不多，而且會像鋁環一樣被往上推，輕的鋁鍋甚至會在爐面上滑動。</p></section>
+<p class="more"><a href="index.html#c1">讀完了，回到「落下的金屬環」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。參考講義：程稼夫電磁學。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ei.js"></script><script src="../common/app.js"></script>
+</body></html>
