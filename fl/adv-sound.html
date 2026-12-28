@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>牛頓算錯的聲速｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：牛頓算錯的聲速。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="fl-adv-sound">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「把氣體當成彈簧」</a><p class="no">進階思考</p><h1>牛頓算錯的聲速</h1><p class="lead">牛頓用力學算出空氣中的聲速，大約每秒 280 公尺。可是實際測量是 331 公尺。他的力學沒有錯，錯在一個和熱有關的地方，過了一百多年才有人指出來。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#newton">牛頓算出 280 公尺</a></li><li><a href="#laplace">差別在有沒有傳熱</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="newton"><header class="h1"><h2>牛頓算出 280 公尺</h2><p>聲音是一疏一密的空氣</p></header>
+<h4>空氣愈硬，聲音愈快</h4>
+<p>聲音經過時，空氣一下子被壓緊，一下子變鬆。壓緊的空氣會推隔壁的空氣，像一排彈簧。聲速看兩件事：</p>
+<ul class="li"><li>空氣愈難壓縮，回復得愈快。</li><li>空氣的密度愈大，愈難推動。</li></ul>
+<p>「多難壓縮」用 <math displaystyle="true"><mi>B</mi></math> 表示。體積減少的比例是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi class="mx">V</mi></mrow><mrow><mi class="mx">V</mi></mrow></mfrac></math>，</span>壓力增加 <span class="nb"><math displaystyle="true"><mi>B</mi><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi class="mx">V</mi></mrow><mrow><mi class="mx">V</mi></mrow></mfrac></math>。</span>聲速是</p>
+<div class="eq" id="eq-s1"><div><math display="block"><mi class="mv">v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>B</mi></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></msqrt></math></div><span>(1)</span></div>
+<h4>牛頓的假設</h4>
+<p>牛頓用波以耳定律，也就是<strong>溫度不變</strong>。這時體積減少 1%，壓力增加 1%，所以 <span class="nb"><math displaystyle="true"><mi>B</mi><mo>=</mo><mi class="mf">P</mi></math>。</span></p>
+<p>0 °C 時，<math displaystyle="true"><mi class="mf">P</mi><mo>=</mo><mn>1.013</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>5</mn></mrow></msup></math> Pa，<math displaystyle="true"><mi>ρ</mi><mo>=</mo><mn>1.293</mn></math> kg/m³：</p>
+<div class="eq" id="eq-s2"><div><math display="block"><mi class="mv">v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi class="mf">P</mi></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>280</mn><mtext> m/s</mtext></math></div><span>(2)</span></div>
+<p>比真正的 331 m/s 少了 15%。</p>
+</section><section class="chap c2" id="laplace"><header class="h1"><h2>差別在有沒有傳熱</h2><p>拉普拉斯的修正</p></header>
+<h4>一疏一密，來不及傳熱</h4>
+<p>空氣壓緊時會變熱，變鬆時會變冷。要保持溫度不變，熱量必須在半個週期內，由密的地方傳到疏的地方。兩者相隔半個波長，空氣又很難傳熱，根本來不及。</p>
+<p>所以聲音是<strong>絕熱過程</strong>。體積減少 1%，壓力增加 <math displaystyle="true"><mi>γ</mi></math>%，<span class="nb"><math displaystyle="true"><mi>B</mi><mo>=</mo><mi>γ</mi><mi class="mf">P</mi></math>：</span></p>
+<div class="eq" id="eq-s3"><div><math display="block"><mi class="mv">v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>γ</mi><mi class="mf">P</mi></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></msqrt><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>γ</mi><mi>R</mi><mi class="ma">T</mi></mrow><mrow><mi>M</mi></mrow></mfrac></mrow></msqrt></math></div><span>(3)</span></div>
+<figure id="fig-sound"><div class="sim" data-sim="sound"></div><figcaption><b>圖 1</b>　紅色是實際的聲速，紫色是用兩種假設算出來的。<span class="do"><b>動手做</b>切換等溫和絕熱，再改變氣溫，看哪一種和實際相同。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>氦氣為什麼讓聲音變尖</b></p><p>求 300 K 時，空氣（<span class="nb"><math displaystyle="true"><mi>γ</mi><mo>=</mo><mn>1.40</mn></math>、</span><math displaystyle="true"><mi>M</mi><mo>=</mo><mn>0.029</mn></math> kg/mol）和氦氣（<span class="nb"><math displaystyle="true"><mi>γ</mi><mo>=</mo><mn>1.67</mn></math>、</span><math displaystyle="true"><mi>M</mi><mo>=</mo><mn>0.0040</mn></math> kg/mol）的聲速，並比較兩者的倍數。</p><p class="idea"><b>怎麼想</b>都用絕熱的式子。氦比較輕，<math displaystyle="true"><mi>γ</mi></math> 也比較大。</p><details><summary>看解答</summary><p>空氣：<math displaystyle="true"><msqrt><mrow><mfrac><mrow><mn>1.40</mn><mo>×</mo><mn>8.31</mn><mo>×</mo><mn>300</mn></mrow><mrow><mn>0.029</mn></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>347</mn></math> m/s。</p><p>氦：<math displaystyle="true"><msqrt><mrow><mfrac><mrow><mn>1.67</mn><mo>×</mo><mn>8.31</mn><mo>×</mo><mn>300</mn></mrow><mrow><mn>0.0040</mn></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>1.02</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></msup></math> m/s，大約 2.9 倍。</p><p>嘴巴和喉嚨的大小不變，波長不變，聲速變快，共鳴的頻率就變高，聲音聽起來比較尖。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>不要自己吸氦氣。肺裡沒有氧氣，幾秒內就可能昏倒，直接吸高壓鋼瓶更會讓肺破裂。</p></div>
+<h4>聲速和分子的速率</h4>
+<p>分子的方均根速率是 <span class="nb"><math displaystyle="true"><msqrt><mrow><mfrac><mrow><mn>3</mn><mi>R</mi><mi class="ma">T</mi></mrow><mrow><mi>M</mi></mrow></mfrac></mrow></msqrt></math>。</span>聲速是它的 <math displaystyle="true"><msqrt><mrow><mfrac><mrow><mi>γ</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msqrt></math> 倍，空氣大約是 0.68 倍。聲音靠分子把訊息傳下去，所以聲速和分子的速率差不多，但是比較慢。</p></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「把氣體當成彈簧」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-fl.js"></script><script src="../common/app.js"></script>
+</body></html>
