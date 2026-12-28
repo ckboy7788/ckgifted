@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>守門的小精靈｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：守門的小精靈。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="st-adv-demon">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#c3">回到「混合的熵」</a><p class="no">進階思考</p><h1>守門的小精靈</h1><p class="lead">馬克士威在 1867 年想出一個難題：箱子中間有一扇小門，一個聰明的小精靈看著每個分子，只讓它們往左邊走。不久以後，分子全部到了左邊，熵減少了，卻沒有花任何功。第二定律被打破了嗎？物理學家想了一百多年。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#demon">守門的精靈</a></li><li><a href="#bit">忘記是要付錢的</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="demon"><header class="h1"><h2>守門的精靈</h2><p>氣體的熵真的減少了</p></header>
+<h4>精靈做了什麼</h4>
+<p><math displaystyle="true"><mi>N</mi></math> 個分子原來散布在整個箱子。全部趕到左邊以後，每個分子可以去的位置剩一半，氣體的熵減少</p>
+<div class="eq" id="eq-d1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>S</mi><mo>=</mo><mo>−</mo><mi>N</mi><mi>k</mi><mspace width=".17em"></mspace><mi mathvariant="normal">ln</mi><mspace width=".17em"></mspace><mn>2</mn></math></div><span>(1)</span></div>
+<p>門很輕，開門幾乎不用作功。接下來讓氣體推活塞膨脹回去，就可以把周圍的熱量全部變成功，好像真的打破了第二定律。</p>
+<h4>漏掉的那一筆</h4>
+<p>精靈要知道每個分子在哪一邊，才能決定開不開門。它必須<strong>記住</strong>。每個分子的「左」或「右」，是 1 個位元的記憶。</p>
+<p>剛開始，精靈的記憶是空白的。工作完畢，記憶寫滿了不規則的左右左左右，也就是有 <math displaystyle="true"><msup><mrow><mn>2</mn></mrow><mrow><mi>N</mi></mrow></msup></math> 種可能。氣體的排法變少，記憶的排法變多，總共沒有減少。</p>
+<figure id="fig-demon"><div class="sim" data-sim="demon"></div><figcaption><b>圖 1</b>　精靈一個一個檢查分子。下面的格子是它的記憶。<span class="do"><b>動手做</b>增加檢查過的分子，看氣體的熵和記憶的熵怎麼改變。</span></figcaption></figure>
+</section><section class="chap c2" id="bit"><header class="h1"><h2>忘記是要付錢的</h2><p>清除一個位元的代價</p></header>
+<h4>清除記憶要放熱</h4>
+<p>要重複使用，精靈必須把記憶清成空白，<math displaystyle="true"><msup><mrow><mn>2</mn></mrow><mrow><mi>N</mi></mrow></msup></math> 種可能變回 1 種。這些熵不能消失，只能變成熱量放到周圍。清除 1 個位元，至少放出</p>
+<div class="eq" id="eq-d2"><div><math display="block"><mi class="ma">Q</mi><mo>=</mo><mi>k</mi><mi class="ma">T</mi><mspace width=".17em"></mspace><mi mathvariant="normal">ln</mi><mspace width=".17em"></mspace><mn>2</mn></math></div><span>(2)</span></div>
+<p>剛好抵銷先前得到的功。第二定律沒有被打破。藍道爾在 1961 年提出這個結果，2012 年的實驗也量到了。</p>
+<div class="ex"><p class="tag">例題 1　<b>精靈的帳單</b></p><p>溫度 300 K，1.0 mol 的分子。求 (1) 清除 1 個位元放出的熱量，(2) 清除全部的記憶放出的熱量，(3) 氣體等溫膨脹 2 倍可以作多少功？</p><p class="idea"><b>怎麼想</b>(2) 每個分子 1 個位元，乘上 <span class="nb"><math displaystyle="true"><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub></math>。</span></p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mn>1.38</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>23</mn></mrow></msup><mo>×</mo><mn>300</mn><mo>×</mo><mn>0.693</mn><mo>=</mo><mn>2.9</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>21</mn></mrow></msup></math> J。</p><p>(2) <math displaystyle="true"><mn>2.87</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>21</mn></mrow></msup><mo>×</mo><mn>6.02</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>23</mn></mrow></msup><mo>=</mo><mn>1.7</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></msup></math> J。</p><p>(3) <math displaystyle="true"><mi>R</mi><mi class="ma">T</mi><mspace width=".17em"></mspace><mi mathvariant="normal">ln</mi><mspace width=".17em"></mspace><mn>2</mn><mo>=</mo><mn>8.31</mn><mo>×</mo><mn>300</mn><mo>×</mo><mn>0.693</mn></math><wbr><math displaystyle="true"><mo>=</mo><mn>1.7</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></msup></math> J，和 (2) 完全相同，一點都沒賺到。</p></details></div>
+<div class="warn"><b>容易弄錯的地方</b><p>這不是說電腦發熱都是因為這個。現在的電腦，處理一個位元放出的熱量，比這個最低值大很多，還有很大的進步空間。</p></div></section>
+<p class="more"><a href="index.html#c3">讀完了，回到「混合的熵」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-st.js"></script><script src="../common/app.js"></script>
+</body></html>

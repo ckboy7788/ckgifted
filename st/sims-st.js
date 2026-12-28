@@ -1,0 +1,50 @@
+// 統計的想法的圖。寫法和共用的 common/sims.js 相同，載入後併進 SIMS。溫度紅、能量藍
+{
+const HG={gas:1,T:'a',E:'v',V:'x',Q:'a'},KB=8.617e-5,n1=x=>(+x).toFixed(1),ln=Math.log,ex=Math.exp;
+const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)},LF=[0];for(let i=1;i<400;i++)LF[i]=LF[i-1]+ln(i);
+const lc=(n,k)=>LF[n]-LF[k]-LF[n-k],box=(x,y,w,h,c,s='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" style="fill:${c};${s}"/>`;
+const line=(d,st='')=>`<path d="${d}" style="fill:none;${st}"/>`,ax=(X,Y,W1,H1)=>seg2(X,Y,X+W1,Y,'gl')+seg2(X,Y,X,Y-H1,'gl');
+const curve=(f,a,b,x,y,n=100)=>{let d='';for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;d+=(i?'L':'M')+n1(x(v))+' '+n1(y(f(v)))}return d};
+const pct=p=>p>=.001?f1(p*100)+'%':p===0?'0':(()=>{const e=Math.floor(Math.log10(p));return f1(p/10**e)+'×10'+[...String(e)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')})();
+const bars=(P,X,Y,W1,H1,c)=>{const m=Math.max(...P),w=W1/P.length;return P.map((p,i)=>p/m>.002?box(X+i*w+Math.min(1,w*.1),Y-p/m*H1,Math.max(.8,w-Math.min(2,w*.2)),p/m*H1,c):'').join('')};
+// 愛因斯坦、二能階、轉動的熱容量
+const cE=x=>x>60?0:x*x*ex(x)/(ex(x)-1)**2,cT=x=>x>60?0:x*x*ex(x)/(ex(x)+1)**2;
+const rot=(T,o)=>{let z=0,a=0,b=0;for(let J=o;J<40;J+=2){const e=J*(J+1)*85.3/T,w=(2*J+1)*ex(-e);z+=w;a+=w*e;b+=w*e*e}return b/z-(a/z)**2},cH=T=>1.5+.25*rot(T,0)+.75*rot(T,1)+cE(6000/T);
+Object.assign(SIMS,{
+coin:{side:1,cmp:1,still:1,hue:HG,h:270,ctl:[{k:'N',n:'分子的總數 N',u:'個',min:2,max:200,step:2,v:10}],
+ draw(s){const N=s.N,P=[];for(let n=0;n<=N;n++)P.push(ex(lc(N,n)-N*ln(2)));let g=`<path d="M100 12h160v70h-160z" class="gl"/>`+seg2(180,12,180,82);for(let i=0;i<N;i++){const L=(i*7919%N)<N/2;g+=ball(n1((L?106:186)+rnd(i)*68),n1(18+rnd(i+500)*58),N>60?2.2:4,L?'b1':'b2')}
+  g+=bars(P,30,230,300,120,'var(--v)')+seg2(26,230,334,230,'gl')+T(34,248,'0','sm')+T(180,248,'一半','sm')+T(326,248,N,'sm')+T(180,266,'左邊的分子數','sm');let w=0;for(let n=Math.ceil(N*.4);n<=N*.6;n++)w+=P[n];
+  return{svg:g,out:[['全部在左邊',pct(ex(-N*ln(2)))],['剛好一半',pct(P[N/2])],['左邊占 40% 到 60%',pct(w)]],say:N<=10?'分子很少時，偏一邊並不稀奇。':N<100?'愈來愈集中在一半附近。':'幾乎一定在一半附近，全部在左邊等於不可能。'}}},
+free:{side:1,cmp:1,still:1,hue:HG,h:170,ctl:[{k:'r',n:'體積變成幾倍',u:'倍',min:1,max:4,step:.5,v:2,fmt:x=>x.toFixed(1)+' 倍'},{k:'N',n:'分子的數量 N',u:'個',min:1,max:60,step:1,v:20}],
+ draw(s){const w=320/4,X=20;let g=`<path d="M${X} 20h${w*s.r}v110h-${w*s.r}z" class="gl"/>`+(s.r>1?seg2(X+w,20,X+w,130):'');for(let i=0;i<s.N;i++)g+=ball(n1(X+8+rnd(i)*(w*s.r-16)),n1(28+rnd(i+90)*94),4,'b1');g+=T(X+w/2,152,'原來的體積','sm');
+  const e=s.N*Math.log10(s.r);return{svg:g,out:[['排法數乘上',s.r===1?'1':e<4?f1(s.r**s.N,0):'10 的 '+f1(e)+' 次方','(\\frac{V_2}{V_1})^N'],['熵增加',f1(s.N*ln(s.r))+' k','Nk\\ln\\frac{V_2}{V_1}']],say:s.r===1?'還沒膨脹。':'分子數加倍，熵的增加量也加倍；排法數卻是變成平方。'}}},
+share:{side:1,cmp:1,still:1,hue:HG,h:260,ctl:[{k:'a',n:'甲的振子',u:'個',min:1,max:100,step:1,v:3},{k:'b',n:'乙的振子',u:'個',min:1,max:100,step:1,v:3},{k:'q',n:'能量的總份數',u:'份',min:2,max:150,step:2,v:6}],
+ draw(s){const w=(n,q)=>lc(q+n-1,q),tot=w(s.a+s.b,s.q),P=[];for(let i=0;i<=s.q;i++)P.push(ex(w(s.a,i)+w(s.b,s.q-i)-tot));const m=s.q*s.a/(s.a+s.b);let bi=0;P.forEach((p,i)=>{if(p>P[bi]*(1+1e-9))bi=i});let g='';const r1=14+Math.sqrt(s.a)*3,r2=14+Math.sqrt(s.b)*3;g+=box(170-r1*2,72-r1*1.2,r1*2,r1*1.2,'#e6a15a','stroke:var(--ink);stroke-width:2')+box(170,72-r2*1.2,r2*2,r2*1.2,'#8fb8e0','stroke:var(--ink);stroke-width:2')+T(170-r1,n1(72-r1*.6+5),'甲','bd')+T(170+r2,n1(72-r2*.6+5),'乙','bd');
+  g+=bars(P,30,212,300,118,'var(--v)')+seg2(26,212,334,212,'gl')+T(34,230,'0','sm')+T(326,230,s.q,'sm')+T(180,250,'甲得到的份數','sm');
+  return{svg:g,out:[['甲平均得到',f1(m)+' 份'],['最可能的份數',bi+' 份，'+pct(P[bi])],['全部在甲',pct(P[s.q])]],say:s.a+s.b<20?'振子很少，各種分法都有機會。':'振子愈多，愈集中。每個振子平均分到的能量相同，就是溫度相同。'}}},
+boltz:{side:1,cmp:1,still:1,hue:HG,h:270,ctl:[{k:'T',n:'溫度 T',u:'K',min:50,max:1500,step:10,v:300}],
+ draw(s){const x=.02/(KB*s.T),r=ex(-x),P=[];for(let i=0;i<7;i++)P.push(r**i*(1-r));let g='',left=60;const c=P.map(p=>p*60),k=c.map(Math.floor);let rest=Math.round(c.reduce((a,b)=>a+b))-k.reduce((a,b)=>a+b);c.map((v,i)=>[v-k[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(0,rest)).forEach(([,i])=>k[i]++);
+  k.forEach((n,i)=>{const y=242-i*35;g+=seg2(66,y,350,y,'gl thin')+T(58,y+5,f1(i*.02,2),'sm','end');for(let j=0;j<n;j++)g+=ball(n1(72+(j%30)*9.4),y-6-Math.floor(j/30)*9,4,'b1')});g+=T(10,17,'能量 (eV)','sm','start')+T(350,262,'一共 60 個粒子','sm','end');
+  return{svg:g,out:[['kT',f1(KB*s.T,3)+' eV'],['每上一格，機會乘上',f1(r,2),'e^{-\\varepsilon/kT}'],['在最低格的比例',f1(P[0]*100,0)+'%']],say:x>2?'一格比 kT 大很多，幾乎都在最低格。':x>.6?'愈高的能階，粒子愈少，每次減少相同的比例。':'溫度高，粒子分布到很高的能階，有些已經超出圖外。'}}},
+two:{side:1,cmp:1,still:1,hue:HG,h:290,ctl:[{k:'T',n:'溫度 T',u:'K',min:5,max:400,step:1,v:20}],
+ draw(s){const x=.01/(KB*s.T),p=1/(ex(x)+1),n=Math.round(40*p);let g=seg2(60,32,340,32,'gl')+seg2(60,88,340,88,'gl')+T(54,37,'上','sm','end')+T(54,93,'下','sm','end');const row=(m,y,c)=>{let r='';for(let i=0;i<m;i++)r+=ball(n1(68+(i%27)*10),y-7-Math.floor(i/27)*10,4.5,c);return r};g+=row(n,32,'b2')+row(40-n,88,'b1');
+  const X=60,Y=252,xx=t=>X+t/400*280,y=c=>Y-c*260;g+=ax(X,Y,284,130)+T(X+4,122,'熱容量 (Nk)','sm','start')+T(344,Y+34,'溫度 (K)','sm','end')+T(X-6,y(.4)+5,'0.4','sm','end')+T(X-6,y(.2)+5,'0.2','sm','end');for(const t of[0,100,200,300,400])g+=T(xx(t),Y+17,t,'sm');g+=line(curve(t=>cT(.01/(KB*Math.max(t,2))),0,400,xx,y),'stroke:var(--v);stroke-width:3')+ball(n1(xx(s.T)),n1(y(cT(x))),7,'dk');
+  return{svg:g,out:[['在上面的比例',f1(p*100)+'%','\\frac{1}{e^{\\varepsilon/kT}+1}'],['熱容量',f1(cT(x),2)+' Nk']],say:s.T<30?'太冷，上不去，加熱也放不進能量。':s.T<75?'熱容量最大的地方，在 48 K 附近。':'愈來愈接近各半，再加熱也放不進多少能量。'}}},
+freeze:{side:1,cmp:1,still:1,hue:HG,h:260,ctl:[{k:'l',n:'溫度',u:'K',min:1,max:4,step:.02,v:2.48,fmt:x=>Math.round(10**x)+' K'}],
+ draw(s){const X=50,Y=214,x=l=>X+(l-1)/3*290,y=c=>Y-c*48,Tm=10**s.l,c=cH(Tm);let g=ax(X,Y,296,190)+T(X+4,20,'熱容量 (R)','sm','start')+T(346,Y+34,'溫度 (K)','sm','end');[[1.5,'1.5'],[2.5,'2.5'],[3.5,'3.5']].forEach(([v,t])=>{g+=seg2(X,y(v),X+290,y(v))+T(X-6,y(v)+5,t,'sm','end')});for(let i=1;i<=4;i++)g+=T(x(i),Y+17,10**i,'sm');g+=line(curve(l=>cH(10**l),1,4,x,y),'stroke:var(--v);stroke-width:3')+ball(n1(x(s.l)),n1(y(c)),8,'b2')+T(x(1.3),y(1.5)+20,'移動','sm')+T(x(2.75),y(2.5)+22,'加上轉動','sm')+T(x(3.6),y(3.5)-10,'加上振動','sm');
+  return{svg:g,out:[['定容熱容量',f1(c,2)+' R']],say:Tm<50?'只有移動，和單原子氣體相同。':Tm<250?'轉動正在解凍。':Tm<900?'移動加轉動，2.5 R。':'振動開始解凍。溫度再高，分子就會散開。'}}},
+ein:{side:1,cmp:1,still:1,hue:HG,h:260,seg:{k:'m',v:'d',o:[['p','鉛'],['c','銅'],['d','鑽石']]},ctl:[{k:'T',n:'溫度 T',u:'K',min:10,max:1500,step:10,v:300}],
+ draw(s){const M={p:.0078,c:.021,d:.11},X=50,Y=212,x=t=>X+t/1500*290,y=c=>Y-c*150,e=M[s.m],u=e/(KB*s.T);let g=ax(X,Y,296,180)+T(X+4,20,'熱容量（和 3R 的比）','sm','start')+T(346,Y+34,'溫度 (K)','sm','end')+T(X-6,y(1)+5,'1','sm','end')+T(X-6,y(.5)+5,'0.5','sm','end')+seg2(X,y(1),X+290,y(1));for(const t of[0,500,1000,1500])g+=T(x(t),Y+17,t,'sm');for(const k in M)g+=line(curve(t=>cE(M[k]/(KB*Math.max(t,3))),0,1500,x,y,200),k===s.m?'stroke:var(--v);stroke-width:3.5':'stroke:var(--ink);opacity:.35;stroke-width:2');g+=ball(n1(x(s.T)),n1(y(cE(u))),8,'b2');
+  return{svg:g,out:[['熱容量',f1(24.93*cE(u))+' J/(mol·K)'],['一格是 kT 的',f1(u,2)+' 倍','\\frac{\\varepsilon}{kT}']],say:cE(u)>.95?'已經完全解凍，非常接近 3R。':cE(u)>.2?'正在解凍。':'大部分凍結，熱容量很小。'}}},
+debye:{side:1,cmp:1,still:1,hue:HG,h:250,seg:{k:'d',v:'3',o:[['1','一維'],['2','二維'],['3','三維']]},ctl:[{k:'T',n:'溫度 T',u:'K',min:1,max:20,step:.5,v:10}],
+ draw(s){const n=+s.d,X=50,Y=206,x=t=>X+t/20*290,y=c=>Y-c*160,f=t=>(t/20)**n;let g=ax(X,Y,296,180)+T(X+4,20,'熱容量（和 20 K 的比）','sm','start')+T(346,Y+34,'溫度 (K)','sm','end')+T(X-6,y(1)+5,'1','sm','end')+T(X-6,y(.5)+5,'0.5','sm','end');for(const t of[0,5,10,15,20])g+=T(x(t),Y+17,t,'sm');g+=line(curve(f,0,20,x,y),'stroke:var(--v);stroke-width:3')+seg2(n1(x(s.T)),n1(y(f(s.T))),n1(x(s.T)),Y)+ball(n1(x(s.T)),n1(y(f(s.T))),7,'b2');
+  return{svg:g,out:[['熱容量是 20 K 的',f1(f(s.T),3)+' 倍'],['溫度加倍，熱容量變成',2**n+' 倍'],['溫度加倍，總能量變成',2**(n+1)+' 倍']],say:['','一根長鏈，和溫度成正比。','一片薄片，和溫度平方成正比。','一塊固體，和溫度的三次方成正比。'][n]}}},
+mix:{side:1,cmp:1,still:1,hue:HG,h:280,seg:{k:'m',v:'d',o:[['d','不同的氣體'],['s','同一種氣體']]},ctl:[{k:'x',n:'左邊的比例',u:'',min:.1,max:.9,step:.05,v:.5,fmt:x=>Math.round(x*100)+'%'}],
+ draw(s){const d=s.m==='d',N=60,L=Math.round(N*s.x),c=i=>i<L||!d?'b1':'b2',S=x=>x<=0||x>=1?0:-(x*ln(x)+(1-x)*ln(1-x));let g='';const bx=(X,mixd)=>{let r=`<path d="M${X} 24h150v84h-150z" class="gl"/>`+(mixd?'':seg2(X+150*s.x,24,X+150*s.x,108,'gl'));for(let i=0;i<N;i++){const a=i<L,u=mixd?rnd(i):a?rnd(i)*s.x:s.x+rnd(i)*(1-s.x);r+=ball(n1(Math.max(X+5,Math.min(X+145,X+150*u))),n1(30+rnd(i+77)*72),3.2,c(i))}return r};g+=bx(10,0)+bx(200,1)+T(85,16,'拿掉隔板以前','sm')+T(275,16,'以後','sm');
+  const X=50,Y=232,x=u=>X+u*290,y=v=>Y-v*120;g+=ax(X,Y,296,104)+T(X+6,136,'熵的增加 (R)','sm','start')+T(346,Y+34,'左邊的比例','sm','end')+T(X-6,y(.6)+5,'0.6','sm','end');for(const u of[0,.5,1])g+=T(x(u),Y+17,u*100+'%','sm');g+=line(d?curve(S,0,1,x,y):`M${x(0)} ${Y}H${x(1)}`,'stroke:var(--v);stroke-width:3')+ball(n1(x(s.x)),n1(y(d?S(s.x):0)),7,'dk');
+  return{svg:g,out:[['熵增加',d?f1(8.314*S(s.x),2)+' J/K':'0'],['300 K 時分開至少要',d?f1(8.314*300*S(s.x),0)+' J':'0','T\\Delta S']],say:d?'各半混合的時候，熵增加最多。':'相同的分子無法分辨，拿掉隔板什麼都沒有改變。'}}},
+demon:{side:1,cmp:1,still:1,hue:HG,h:230,ctl:[{k:'n',n:'檢查過的分子',u:'個',min:0,max:20,step:1,v:8}],
+ draw(s){let g=`<path d="M40 14h280v110h-280z" class="gl"/>`+seg2(180,14,180,54,'gl')+seg2(180,84,180,124,'gl')+(s.n<20?seg2(180,54,196,80,'gl thin'):seg2(180,54,180,84,'gl'));for(let i=0;i<20;i++){const done=i<s.n,lf='LRRLRLLRLRRRLRLLRLLR'[i]==='L',X=done||lf?48+rnd(i)*122:190+rnd(i)*122;g+=ball(n1(X),n1(22+rnd(i+9)*94),5,done?'b2':'b1');g+=box(40+i*14,166,14,20,done?'#ffd257':'#fff','stroke:var(--ink);stroke-width:1.2');if(done)g+=T(47+i*14,181,lf?'左':'右','sm').replace('<text','<text style="font-size:10px"')}
+  g+=T(40,156,'精靈的記憶','sm','start')+T(180,212,'每一格 1 個位元','sm');const v=s.n*ln(2);return{svg:g,out:[['氣體的熵',s.n?'−'+f1(v)+' k':'0','-nk\\ln 2'],['記憶的熵',s.n?'+'+f1(v)+' k':'0'],['合起來','0']],say:s.n===0?'記憶還是空白的。':s.n<20?'橘色的分子已經關在左邊。氣體的熵減少，記憶的熵增加。':'氣體都到左邊了，記憶也寫滿了。要再做一次，必須先清除。'}}}
+});
+}
