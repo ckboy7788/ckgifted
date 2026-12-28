@@ -15,12 +15,12 @@ wheel:{side:1,cmp:1,still:1,hue:HR,h:236,seg:{k:'m',v:'s',o:[['t','只有移動'
   for(const[px,py]of[[0,-1],[1,0],[0,1],[-1,0],[0,0]]){const vx=v-py*w,vy=px*w,x=cx+px*R,y=cy+py*R;if(Math.hypot(vx,vy)>.01)g+=arr(x,y,x+vx*k,y+vy*k,'v');g+=ball(x,y,4.5,'dk')}
   g+=T(cx,cy-R-14,'最高點 '+sg(v+w)+' m/s','bd')+T(cx+(v?-10:10),cy+20,'輪心','sm',v?'end':'start')+T(cx,cy+R+30,'接觸點 '+(Math.abs(u)<.01?'0，沒有滑動':sg(u)+' m/s'),'bd')+T(352,20,'向右為正','sm','end');
   return{svg:g,out:[['最高點的速度',sg(v+w)+' m/s','v_C+R\\omega'],['滑動速度 u',sg(u)+' m/s','u=v_C-R\\omega']],say:s.m==='t'?'只有移動時，每一點的速度都相同，和輪心一樣。':s.m==='r'?'只有轉動時，輪緣每一點的速率都相同，方向和半徑垂直。最高點向右，接觸點向左。':Math.abs(u)<.01?(s.v?'接觸點的速度剛好互相抵消，這就是純滾動。最高點的速度是輪心的兩倍。':'輪子靜止不動。'):u>0?'轉得不夠快，接觸點往前滑。煞車鎖死、保齡球剛離手，都是這種情形。':'轉得太快，接觸點往後滑。輪子在冰上空轉，就是這種情形。'}}},
-cyc:{side:1,cmp:1,hue:HR,h:200,ctl:[{k:'p',n:'紅點到輪心的距離',u:'R',min:0,max:1,step:.1,v:1}],
+cyc:{side:1,cmp:1,hue:HR,h:200,ctl:[{k:'p',n:'藍點到輪心的距離',u:'R',min:0,max:1,step:.1,v:1}],
  step(s,dt){s.q=((s.q||0)+dt*1.9);if(s.q>3*PI+1.2)s.q=0},
  draw(s){const R=33,x0=26,gy=158,q=Math.min(s.q??4.4,3*PI),P=a=>[x0+R*a-s.p*R*Math.sin(a),gy-R+s.p*R*Math.cos(a)],path=(b,c,st='')=>{let d='';for(let i=0;i<=90;i++){const p=P(b*i/90);d+=(i?'L':'M')+n1(p[0])+' '+n1(p[1])}return`<path d="${d}" class="${c}" style="${st}"/>`},c=[x0+R*q,gy-R],p=P(q);
   let g=`<rect x="4" y="${gy}" width="352" height="8" class="road"/>`+seg2(4,gy,356,gy,'gl')+path(3*PI,'gl dash')+ball(...c,R,'plate')+`<circle cx="${n1(c[0])}" cy="${c[1]}" r="${R}" class="gl"/>`+seg2(...c,...p,'gl thin')+path(q,'ln a')+ball(...c,3,'dk')+ball(...p,6,'b1');
   g+=[0,2].map(i=>seg2(x0+R*PI*i,gy+8,x0+R*PI*i,gy+16,'gl thin')).join('')+arr(x0+68,gy+22,x0+4,gy+22,'dkl')+arr(x0+2*PI*R-68,gy+22,x0+2*PI*R-4,gy+22,'dkl')+T(x0+PI*R,gy+27,'轉一圈 2πR','sm');
-  return{svg:g,out:[['紅點在最低處的速率',sg(1-s.p)+' v<sub>C</sub>','v_C-r\\omega'],['紅點在最高處的速率',sg(1+s.p)+' v<sub>C</sub>','v_C+r\\omega']],say:s.p>.99?'紅點在輪緣上，碰到地面時停了一瞬間，所以路線出現尖角。':s.p<.01?'紅點就是輪心，走的是一條直線。':'紅點不在輪緣上，最低處的速度不是零，尖角變成平滑的彎。'}}},
+  return{svg:g,out:[['藍點在最低處的速率',sg(1-s.p)+' v<sub>C</sub>','v_C-r\\omega'],['藍點在最高處的速率',sg(1+s.p)+' v<sub>C</sub>','v_C+r\\omega']],say:s.p>.99?'藍點在輪緣上，碰到地面時停了一瞬間，所以路線出現尖角。':s.p<.01?'藍點就是輪心，走的是一條直線。':'藍點不在輪緣上，最低處的速度不是零，尖角變成平滑的彎。'}}},
 // ── 2-2 ──
 race:{side:1,cmp:1,hue:HR,h:290,ctl:[{k:'q',n:'斜面的傾斜角 θ',u:'°',min:10,max:30,step:5,v:20}],on(k,s){s.t=0},
  step(s,dt){s.t=(s.t||0)+dt*.6;if(s.t>Math.sqrt(3*2/(g0*Math.sin(rad(s.q))))+.9)s.t=0},
