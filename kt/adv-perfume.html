@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>香水的味道，要走幾天？｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：香水的味道，要走幾天？。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="kt-adv-perfume">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b3">回到「平均自由徑」</a><p class="no">進階思考</p><h1>香水的味道，要走幾天？</h1><p class="lead">空氣分子每秒跑四百多公尺，比客機還快。可是在房間的另一頭打開香水，你不會馬上聞到。分子到底把時間花在哪裡？</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#walk">分子走的路，彎彎曲曲</a></li><li><a href="#time">香水的味道，要走幾天</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="walk"><header class="h1"><h2>分子走的路，彎彎曲曲</h2><p>隨機漫步</p></header>
+<h4>每走一小步就換方向</h4>
+<p>空氣分子大約每走 <math displaystyle="true"><mi>λ</mi><mo>=</mo><mn>6.8</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>8</mn></mrow></msup></math> m，就會撞到別的分子，換一個方向。它走了很長的路，卻一直在附近繞圈子。</p>
+<p>走了 <math displaystyle="true"><mi>N</mi></math> 步以後，離起點多遠？把每一步寫成向量 <span class="nb"><math displaystyle="true"><mover accent="true"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mo stretchy="false">→</mo></mover></math>、</span><math displaystyle="true"><mover accent="true"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mo stretchy="false">→</mo></mover></math> 一直加下去，再算總位移的平方：</p>
+<ul class="li"><li>每一步自己乘自己，得到 <span class="nb"><math displaystyle="true"><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>，</span>共有 <math displaystyle="true"><mi>N</mi></math> 個。</li><li>不同的兩步相乘，方向沒有關聯，有正有負，平均是 0。</li></ul>
+<p>所以距離平方的平均是 <span class="nb"><math displaystyle="true"><mi>N</mi><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>，</span>離起點大約是</p>
+<div class="eq" id="eq-rw"><div><math display="block"><mi>r</mi><mo>=</mo><msqrt><mrow><mi>N</mi></mrow></msqrt><mi>λ</mi></math></div><span>(1)</span></div>
+<p>走 100 步，只離開 10 步的距離。走 10000 步，只離開 100 步的距離。</p>
+<figure id="fig-walk"><div class="sim" data-sim="walk"></div><figcaption><b>圖 1</b>　從黑點出發，每一步都隨機換方向。虛線圓的半徑是 √N 步。<span class="do"><b>動手做</b>增加步數，看它離起點多遠，和虛線圓比較。</span></figcaption></figure>
+</section><section class="chap c2" id="time"><header class="h1"><h2>香水的味道，要走幾天</h2><p>時間和距離的平方成正比</p></header>
+<h4>估計需要的時間</h4>
+<p>第 1 步，要離開 <span class="nb"><math displaystyle="true"><mi>r</mi></math>，</span>需要 <math displaystyle="true"><mi>N</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math> 步。</p>
+<p>第 2 步，每一步花 <math displaystyle="true"><mfrac><mrow><mi>λ</mi></mrow><mrow><mover accent="true" class="mv"><mrow><mi>v</mi></mrow><mo stretchy="true">‾</mo></mover></mrow></mfrac></math> 秒，相乘得</p>
+<div class="eq" id="eq-tm"><div><math display="block"><mi>t</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>λ</mi><mover accent="true" class="mv"><mrow><mi>v</mi></mrow><mo stretchy="true">‾</mo></mover></mrow></mfrac></math></div><span>(2)</span></div>
+<p>距離變成 2 倍，時間要 <strong>4 倍</strong>。</p>
+<div class="ex"><p class="tag">例題 1　<b>五公尺外的香水</b></p><p>把香水分子看成和空氣分子差不多，<math displaystyle="true"><mi>λ</mi><mo>=</mo><mn>6.8</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>8</mn></mrow></msup></math> m、<math displaystyle="true"><mover accent="true" class="mv"><mrow><mi>v</mi></mrow><mo stretchy="true">‾</mo></mover><mo>=</mo><mn>470</mn></math> m/s。只靠分子自己亂走，估計走到 5.0 m 外需要多久？走到 1.0 cm 外呢？</p><p class="idea"><b>怎麼想</b>代入 <span class="nb"><math displaystyle="true"><mi>t</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>λ</mi><mover accent="true" class="mv"><mrow><mi>v</mi></mrow><mo stretchy="true">‾</mo></mover></mrow></mfrac></math>。</span>第二個用「時間和距離的平方成正比」換算。</p><details><summary>看解答</summary><p><math displaystyle="true"><mi>t</mi><mo>=</mo><mfrac><mrow><msup><mrow><mn>5.0</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>6.8</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>8</mn></mrow></msup><mo>×</mo><mn>470</mn></mrow></mfrac></math><wbr><math displaystyle="true"><mo>=</mo><mn>7.8</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>5</mn></mrow></msup></math> s，大約 9 天。</p><p>1.0 cm 是 5.0 m 的 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>500</mn></mrow></mfrac></math>，</span>時間是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>250000</mn></mrow></mfrac></math>，</span>大約 3 秒。</p></details></div>
+<h4>那為什麼幾秒就聞得到</h4>
+<p>因為空氣本身在流動。人走動、冷氣、冷熱空氣的對流，會把香水整團帶過來。這種流動比分子自己亂走快得多。</p>
+<p>很小的地方就不同了。細胞的大小大約是 <math displaystyle="true"><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>5</mn></mrow></msup></math> m，距離這麼短，靠分子亂走就夠快。所以細胞不需要攪拌，大型的動物卻需要血液循環。</p>
+<div class="warn"><b>容易弄錯的地方</b><p>這裡是數量級的估計。香水分子比較大、比較重，每一步的長度也不完全相同，實際的時間會差幾倍，不過結論不變。</p></div></section>
+<p class="more"><a href="index.html#b3">讀完了，回到「平均自由徑」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-kt.js"></script><script src="../common/app.js"></script>
+</body></html>
