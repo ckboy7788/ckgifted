@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>不管從多高放開，都同時到底｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：不管從多高放開，都同時到底。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="os-adv-cyc">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#v3">回到「支點會動的擺」</a><p class="no">進階思考</p><h1>不管從多高放開，都同時到底</h1><p class="lead">單擺的振幅變大，週期會稍微變長。三百多年前，惠更斯想做出更準的時鐘，找到一種曲線：球從任何高度放開，到底部的時間都完全一樣。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#same">不管從多高放開，都同時到底</a></li><li><a href="#why">為什麼剛好是簡諧運動？</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="same"><header class="h1"><h2>不管從多高放開，都同時到底</h2><p>輪子邊緣畫出來的曲線</p></header>
+<h4>擺線</h4>
+<p>輪子在直線上純滾動，輪緣上一點走過的路線叫做擺線，在<a href="https://ckboy7788.github.io/ckgifted/rl/index.html" target="_blank" rel="noopener">滾動</a>單元看過。把它上下倒過來，當成軌道。</p>
+<p>輪子的半徑是 <span class="nb"><math displaystyle="true"><mi class="ma">a</mi></math>，</span><math displaystyle="true"><mi>p</mi></math> 是輪子轉過的角度，從最低點開始量：</p>
+<div class="eq" id="eq-y1"><div><math display="block"><mi>x</mi><mo>=</mo><mi class="ma">a</mi><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>p</mi><mo stretchy="false">)</mo></math></div><span>(1)</span></div>
+<div class="eq" id="eq-y2"><div><math display="block"><mi>y</mi><mo>=</mo><mi class="ma">a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>p</mi><mo stretchy="false">)</mo></math></div><span>(2)</span></div>
+<figure id="fig-cyc"><div class="sim" data-sim="cyc"></div><figcaption><b>圖 1</b>　兩顆球在同一條軌道上，從不同的高度同時放開。<span class="do"><b>動手做</b>先看擺線軌道，再切換成圓弧軌道。哪一種會同時到最低點？</span></figcaption></figure>
+</section><section class="chap c2" id="why"><header class="h1"><h2>為什麼剛好是簡諧運動？</h2><p>高度和路程的平方成正比</p></header>
+<h4>先求沿著軌道走了多遠</h4>
+<p><math displaystyle="true"><mi>p</mi></math> 增加一點點 <span class="nb"><math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>p</mi></math>，</span>水平移動 <span class="nb"><math displaystyle="true"><mi class="ma">a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>p</mi><mo stretchy="false">)</mo><mi mathvariant="normal">Δ</mi><mi>p</mi></math>，</span>鉛直移動 <span class="nb"><math displaystyle="true"><mi class="ma">a</mi><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>p</mi><mi mathvariant="normal">Δ</mi><mi>p</mi></math>。</span>用畢氏定理：</p>
+<div class="eq" id="eq-s1"><div><math display="block"><mi mathvariant="normal">Δ</mi><mi>s</mi><mo>=</mo><mi class="ma">a</mi><msqrt><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mspace width=".17em"></mspace><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>p</mi></mrow></msqrt><mi mathvariant="normal">Δ</mi><mi>p</mi><mo>=</mo><mn>2</mn><mi class="ma">a</mi><mspace width=".17em"></mspace><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">Δ</mi><mi>p</mi></math></div><span>(3)</span></div>
+<p><math displaystyle="true"><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> 是 <math displaystyle="true"><mn>2</mn><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> 的變化率，所以從最低點量起的路程是</p>
+<div class="eq" id="eq-s2"><div><math display="block"><mi>s</mi><mo>=</mo><mn>4</mn><mi class="ma">a</mi><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></div><span>(4)</span></div>
+<h4>高度和路程的關係</h4>
+<p><math displaystyle="true"><mi>y</mi><mo>=</mo><mi class="ma">a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>p</mi><mo stretchy="false">)</mo></math><wbr><span class="nb"><math displaystyle="true"><mo>=</mo><mn>2</mn><mi class="ma">a</mi><mspace width=".17em"></mspace><msup><mrow><mi mathvariant="normal">sin</mi></mrow><mrow><mn>2</mn></mrow></msup><mspace width=".17em"></mspace><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>，</span>和上面的式子比較：</p>
+<div class="eq" id="eq-s3"><div><math display="block"><mi>y</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>8</mn><mi class="ma">a</mi></mrow></mfrac></math></div><span>(5)</span></div>
+<p>高度剛好和<strong>路程的平方</strong>成正比，沒有用任何近似。</p>
+<h4>讀出角頻率</h4>
+<p>能量是</p>
+<div class="eq" id="eq-s4"><div><math display="block"><mi class="mk">E</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup class="mv"><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>m</mi><mi class="ma">g</mi></mrow><mrow><mn>4</mn><mi class="ma">a</mi></mrow></mfrac><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup></math></div><span>(6)</span></div>
+<p>和彈簧的式子一模一樣，等值的彈性常數是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi>m</mi><mi class="ma">g</mi></mrow><mrow><mn>4</mn><mi class="ma">a</mi></mrow></mfrac></math>，</span>所以</p>
+<div class="eq" id="eq-s5"><div><math display="block"><mi class="mk">T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mfrac><mrow><mn>4</mn><mi class="ma">a</mi></mrow><mrow><mi class="ma">g</mi></mrow></mfrac></mrow></msqrt></math></div><span>(7)</span></div>
+<p>不管振幅多大都成立。從任何高度放開，都要 <math displaystyle="true"><mfrac><mrow><mi class="mk">T</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math> 才到最低點。</p>
+<div class="ex"><p class="tag">例題 1　<b>擺線軌道要多久</b></p><p>用半徑 0.10 m 的輪子畫出擺線軌道，小球沒有摩擦地滑下。從任何高度放開，到最低點要多久？</p><p class="idea"><b>怎麼想</b>到最低點是四分之一個週期。</p><details><summary>看解答</summary><p><math displaystyle="true"><mi class="mk">T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mfrac><mrow><mn>4</mn><mo>×</mo><mn>0.10</mn></mrow><mrow><mn>9.8</mn></mrow></mfrac></mrow></msqrt></math><wbr><math displaystyle="true"><mo>=</mo><mn>1.27</mn></math> s。</p><p><math displaystyle="true"><mfrac><mrow><mi class="mk">T</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0.32</mn></math> s。</p></details></div>
+<div class="note"><b>圓弧差多少？</b><p>圓弧的高度是 <span class="nb"><math displaystyle="true"><mi>y</mi><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mfrac><mrow><mi>s</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo stretchy="false">)</mo></math>，</span>只有 <math displaystyle="true"><mi>s</mi></math> 很小時才近似 <span class="nb"><math displaystyle="true"><mfrac><mrow><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac></math>。</span>振幅 20° 時，週期大約長 0.8%。時鐘一天會差十分鐘以上，所以惠更斯才需要這種曲線。</p></div></section>
+<p class="more"><a href="index.html#v3">讀完了，回到「支點會動的擺」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-os.js"></script><script src="../common/app.js"></script>
+</body></html>
