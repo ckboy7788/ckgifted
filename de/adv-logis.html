@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>謠言為什麼會停下來｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：謠言為什麼會停下來。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="de-adv-logis">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b3">回到「微分方程」</a><p class="no">進階思考</p><h1>謠言為什麼會停下來</h1><p class="lead">一個人告訴兩個人，兩個人告訴四個人。照這樣下去，一個月就會超過全世界的人口。真的會這樣嗎？</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#grow">開始是指數，後來沒有人了</a></li><li><a href="#half">一半的時候傳得最快</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="grow"><header class="h1"><h2>開始是指數，後來沒有人了</h2><p>多一個煞車</p></header>
+<p><math displaystyle="true"><mi>n</mi></math> 是聽過的人佔的比例。要有人傳，也要有<strong>還沒聽過</strong>的人聽：</p>
+<div class="eq" id="eq-a1"><div><math display="block"><mfrac><mrow><mi>d</mi><mi>n</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>n</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy="false">)</mo></math></div><span>(1)</span></div>
+<ul class="li"><li><math displaystyle="true"><mi>n</mi></math> 很小時，<math displaystyle="true"><mn>1</mn><mo>−</mo><mi>n</mi></math> 幾乎是 1，是<strong>指數成長</strong>。</li><li><math displaystyle="true"><mi>n</mi></math> 接近 1 時，找不到沒聽過的人，慢慢停下來。</li></ul>
+<p>這就是分離變數。拆成兩個對數，得到</p>
+<div class="eq" id="eq-a2"><div><math display="block"><mi mathvariant="normal">ln</mi><mspace width=".17em"></mspace><mfrac><mrow><mi>n</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>t</mi><mo>+</mo><mtext>常數</mtext></math></div><span>(2)</span></div>
+<p>聽過的人和沒聽過的人的<strong>比</strong>，才是真正的指數，一直成長到底。</p>
+</section><section class="chap c2" id="half"><header class="h1"><h2>一半的時候傳得最快</h2><p>找最大值</p></header>
+<p><math displaystyle="true"><mi>n</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy="false">)</mo></math> 在 <math displaystyle="true"><mi>n</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> 時最大。所以前半段愈來愈快，後半段愈來愈慢，兩邊<strong>對稱</strong>，像一個 S。</p>
+<figure id="fig-logis"><div class="sim" data-sim="logis"></div><figcaption><b>圖 1</b>　藍線是聽過的人，紅線是每天新增的人。灰色虛線是一直照指數成長。<span class="do"><b>動手做</b>改變傳得多快。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>什麼時候最高峰</b></p><p>一開始 1.0% 的人聽過，<span class="nb"><math displaystyle="true"><mi>r</mi><mo>=</mo><mn>0.20</mn></math>，</span>單位是每天。(1) 一開始，幾天變成 2 倍？(2) 幾天後有一半的人聽過？(3) 那時每天新增百分之幾的人？(4) 幾天後 99% 的人聽過？</p><p class="idea"><b>怎麼想</b><math displaystyle="true"><mfrac><mrow><mi>n</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow></mfrac></math> 由 <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>99</mn></mrow></mfrac></math> 開始，每天乘以 <span class="nb"><math displaystyle="true"><msup><mrow><mi>e</mi></mrow><mrow><mn>0.20</mn></mrow></msup></math>。</span></p><details><summary>看解答</summary><p>(1) <math displaystyle="true"><mfrac><mrow><mn>0.69</mn></mrow><mrow><mn>0.20</mn></mrow></mfrac><mo>=</mo><mn>3.5</mn></math> 天。</p><p>(2) 要乘以 99 倍，<math displaystyle="true"><mfrac><mrow><mi mathvariant="normal">ln</mi><mspace width=".17em"></mspace><mn>99</mn></mrow><mrow><mn>0.20</mn></mrow></mfrac><mo>=</mo><mn>23</mn></math> 天。</p><p>(3) <math displaystyle="true"><mn>0.20</mn><mo>×</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>5.0</mn></math>%。</p><p>(4) 對稱，再一個 23 天，46 天。</p></details></div>
+<p>細菌在瓶子裡生長、新產品的流行，都很像這條曲線。看到每天新增的人開始減少，就知道大約一半了。</p></section>
+<p class="more"><a href="index.html#b3">讀完了，回到「微分方程」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-de.js"></script><script src="../common/app.js"></script>
+</body></html>
