@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>乘以 i 就是轉 90 度｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：乘以 i 就是轉 90 度。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="ve-adv-cplx">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#a3">回到「向量與外積」</a><p class="no">進階思考</p><h1>乘以 i 就是轉 90 度</h1><p class="lead">平面上的向量，可以寫成一個複數。這時旋轉變成乘法，有些很難的幾何題，兩行就做完。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#turn">乘法就是旋轉</a></li><li><a href="#island">找不到起點的藏寶圖</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="turn"><header class="h1"><h2>乘法就是旋轉</h2><p>複數當作向量</p></header>
+<p>把平面向量（x，y）寫成 <span class="nb"><math displaystyle="true"><mi>z</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi></math>。</span>乘以 <span class="nb"><math displaystyle="true"><mi>i</mi></math>，</span>因為 <span class="nb"><math displaystyle="true"><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>−</mo><mn>1</mn></math>：</span></p>
+<div class="eq" id="eq-a1"><div><math display="block"><mi>i</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>y</mi><mo>+</mo><mi>i</mi><mi>x</mi></math></div><span>(1)</span></div>
+<p>（x，y）變成（−y，x），剛好<strong>逆時針轉 90°</strong>，長度不變。再乘一次，轉 180°，就是乘以 −1，和 <math displaystyle="true"><msup><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>−</mo><mn>1</mn></math> 一致。</p>
+<p>轉任意的角度 <span class="nb"><math displaystyle="true"><mi>θ</mi></math>，</span>就乘以</p>
+<div class="eq" id="eq-a2"><div><math display="block"><msup><mrow><mi>e</mi></mrow><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>=</mo><mi mathvariant="normal">cos</mi><mspace width=".17em"></mspace><mi>θ</mi><mo>+</mo><mi>i</mi><mspace width=".17em"></mspace><mi mathvariant="normal">sin</mi><mspace width=".17em"></mspace><mi>θ</mi></math></div><span>(2)</span></div>
+<p>轉兩次就是乘兩次，角度直接相加。背不起來的和角公式，展開就有了。</p>
+</section><section class="chap c2" id="island"><header class="h1"><h2>找不到起點的藏寶圖</h2><p>兩行解決</p></header>
+<p>一張藏寶圖寫著：島上有一座水井、一棵橡樹、一棵松樹。</p>
+<ul class="li"><li>由水井走到橡樹，<strong>右轉 90°</strong>，走同樣遠，插一根旗子。</li><li>回到水井，走到松樹，<strong>左轉 90°</strong>，走同樣遠，再插一根旗子。</li><li>寶藏在兩根旗子的<strong>正中間</strong>。</li></ul>
+<p>你到了島上，兩棵樹都在，但是水井被填平了，完全看不出在哪裡。還找得到寶藏嗎？</p>
+<figure id="fig-treasure"><div class="sim" data-sim="treasure"></div><figcaption><b>圖 1</b>　藍點是水井，棕色是兩根旗子，黃點是寶藏。<span class="do"><b>動手做</b>隨便移動水井，看寶藏動不動。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 1　<b>不需要水井</b></p><p>橡樹在 −1，松樹在 1，水井在 <math displaystyle="true"><mi>w</mi></math>（任意複數）。(1) 第一根旗子的位置？右轉是乘以 <span class="nb"><math displaystyle="true"><mo>−</mo><mi>i</mi></math>。</span>(2) 第二根旗子的位置？(3) 中點在哪裡？(4) 如果看錯，兩次都右轉，還找得到嗎？</p><p class="idea"><b>怎麼想</b>由水井走到橡樹的向量是 <span class="nb"><math displaystyle="true"><mo>−</mo><mn>1</mn><mo>−</mo><mi>w</mi></math>，</span>走到松樹是 <span class="nb"><math displaystyle="true"><mn>1</mn><mo>−</mo><mi>w</mi></math>。</span></p><details><summary>看解答</summary><p>(1) <span class="nb"><math displaystyle="true"><mo>−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>+</mo><mi>i</mi><mi>w</mi></math>。</span></p><p>(2) <span class="nb"><math displaystyle="true"><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>−</mo><mi>i</mi><mi>w</mi></math>。</span></p><p>(3) 加起來除以 2，<math displaystyle="true"><mi>w</mi></math> 消掉了，就在 <span class="nb"><math displaystyle="true"><mi>i</mi></math>。</span>站在兩棵樹的正中間，往垂直方向走半個樹距。</p><p>(4) 兩根旗子的中點是 <span class="nb"><math displaystyle="true"><mi>i</mi><mi>w</mi></math>，</span>和水井有關，找不到了。</p></details></div>
+<p>很多物理題也一樣，看起來少了一個條件，其實它會<strong>自己消掉</strong>。先假設一個，算算看。</p></section>
+<p class="more"><a href="index.html#a3">讀完了，回到「向量與外積」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-ve.js"></script><script src="../common/app.js"></script>
+</body></html>
