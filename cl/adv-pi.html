@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>數碰撞，數出圓周率｜CK師 物理資優教材</title>
+<meta name="claude:search" content="物理資優教材的進階補充頁：數碰撞，數出圓周率。以問題引導，附推導、可以調的圖和例題，讀完可回到正文。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../common/ck-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="../common/style.css">
+</head><body class="advp ln6" data-unit="cl-adv-pi">
+<header class="top"><div class="wrap"><p><b>CK師｜物理資優教材</b></p><a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="../common/ck-badge.svg" alt="" width="68" height="68"></a></div></header>
+<div id="hero"><div class="wrap"><a class="back" href="index.html#b3">回到「碰撞」</a><p class="no">進階思考</p><h1>數碰撞，數出圓周率</h1><p class="lead">兩個木塊、一面牆，沒有圓形，也沒有任何轉動。但是數一數碰撞的次數，會得到 3、31、314、3141。</p></div></div>
+<div class="cols"><nav class="toc" aria-label="目錄"><button type="button" id="tocb" aria-expanded="false"><span>目錄</span><b id="now"></b></button><div id="tocl"><ol><li><a href="#count">數碰撞的次數</a></li><li><a href="#circle">為什麼有圓周率</a></li></ol></div></nav>
+<main id="main">
+<section class="chap c1" id="count"><header class="h1"><h2>數碰撞的次數</h2><p>越重，撞越多次</p></header>
+<p>光滑地面上，左邊是牆，中間是靜止的小木塊 <span class="nb"><math displaystyle="true"><mi>m</mi></math>，</span>右邊的大木塊 <math displaystyle="true"><mi>M</mi></math> 向左滑過來。全部都是彈性碰撞，小木塊和牆的碰撞也算一次。</p>
+<div class="scroll"><table><thead><tr><th><math displaystyle="true"><mfrac><mrow><mi>M</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math></th><th>碰撞的次數</th></tr></thead><tbody><tr><th scope="row">1</th><td>3</td></tr><tr><th scope="row">100</th><td>31</td></tr><tr><th scope="row">10000</th><td>314</td></tr><tr><th scope="row">1000000</th><td>3141</td></tr></tbody></table></div>
+<div class="ex"><p class="tag">例題 1　<b>質量相同，為什麼是 3 次</b></p><p><span class="nb"><math displaystyle="true"><mi>M</mi><mo>=</mo><mi>m</mi></math>，</span>大木塊以 <math displaystyle="true"><mi class="mv">v</mi></math> 向左。一次一次說明。</p><p class="idea"><b>怎麼想</b>質量相同的彈性碰撞，兩者交換速度。</p><details><summary>看解答</summary><p>第一次：大木塊停下，小木塊以 <math displaystyle="true"><mi class="mv">v</mi></math> 向左。</p><p>第二次：小木塊撞牆，以 <math displaystyle="true"><mi class="mv">v</mi></math> 向右。</p><p>第三次：小木塊撞上大木塊，小木塊停下，大木塊以 <math displaystyle="true"><mi class="mv">v</mi></math> 向右離開。</p><p>之後不再碰撞，一共 3 次。</p></details></div>
+</section><section class="chap c2" id="circle"><header class="h1"><h2>為什麼有圓周率</h2><p>能量守恆是一個圓</p></header>
+<p>用 <math displaystyle="true"><mi>x</mi><mo>=</mo><msqrt><mrow><mi>M</mi></mrow></msqrt><mi class="mv">V</mi></math> 和 <math displaystyle="true"><mi>y</mi><mo>=</mo><msqrt><mrow><mi>m</mi></mrow></msqrt><mi class="mv">v</mi></math> 當坐標。能量守恆變成</p>
+<div class="eq" id="eq-p1"><div><math display="block"><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn><mi>E</mi></math></div><span>(1)</span></div>
+<p>這是一個<strong>圓</strong>。每一刻的狀態，都是圓上的一個點。</p>
+<ul class="li"><li>撞牆：<math displaystyle="true"><mi class="mv">v</mi></math> 反向，點上下翻過去。</li><li>兩個木塊碰撞：動量不變，點沿著一條固定斜率的線，跳到圓的另一邊。</li></ul>
+<p>每多撞一次，圓上就用掉一段<strong>相同的弧</strong>，圓心角是 <span class="nb"><math displaystyle="true"><mn>2</mn><mi>θ</mi></math>：</span></p>
+<div class="eq" id="eq-p2"><div><math display="block"><mi mathvariant="normal">tan</mi><mspace width=".17em"></mspace><mi>θ</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>m</mi></mrow><mrow><mi>M</mi></mrow></mfrac></mrow></msqrt></math></div><span>(2)</span></div>
+<p>用完整個圓就不再碰撞。次數大約是 <span class="nb"><math displaystyle="true"><mfrac><mrow><mi>π</mi></mrow><mrow><mi>θ</mi></mrow></mfrac></math>。</span><math displaystyle="true"><mfrac><mrow><mi>M</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mo>=</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>4</mn></mrow></msup></math> 時，<math displaystyle="true"><mi>θ</mi></math> 幾乎等於 0.01，次數就是 314。</p>
+<figure id="fig-pic"><div class="sim" data-sim="pic"></div><figcaption><b>圖 1</b>　每一個點是一次碰撞之後的狀態。<span class="do"><b>動手做</b>改變質量比，數紅點的數量。</span></figcaption></figure>
+<div class="ex"><p class="tag">例題 2　<b>不是一百倍也可以</b></p><p><math displaystyle="true"><mi>M</mi><mo>=</mo><mn>16</mn><mi>m</mi></math> 時會撞幾次？</p><p class="idea"><b>怎麼想</b>次數是比 <math displaystyle="true"><mfrac><mrow><mi>π</mi></mrow><mrow><mi>θ</mi></mrow></mfrac></math> 小的最大整數。</p><details><summary>看解答</summary><p><span class="nb"><math displaystyle="true"><mi mathvariant="normal">tan</mi><mspace width=".17em"></mspace><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>，</span><span class="nb"><math displaystyle="true"><mi>θ</mi><mo>=</mo><mn>14.04</mn><mo>°</mo></math>。</span></p><p><span class="nb"><math displaystyle="true"><mfrac><mrow><mn>180</mn></mrow><mrow><mn>14.04</mn></mrow></mfrac><mo>=</mo><mn>12.8</mn></math>，</span>12 次。</p></details></div>
+<div class="note"><b></b><p>用這個方法算圓周率，一點也不實際：要得到 10 位數，大木塊要是小木塊的一百億億倍重。有趣的是，一個完全沒有圓的問題，能量守恆把圓帶了進來。</p></div></section>
+<p class="more"><a href="index.html#b3">讀完了，回到「碰撞」</a></p>
+<footer>內容整理自 CK師的資優培訓講義，單元編排參考<a href="https://yi-hung-bit.github.io/lab-book/physics-building/" target="_blank" rel="noopener">物理研究院</a>。參考講義：CK師的普通物理銜接講義。文字、例題、題目與圖都重新編寫。讀到哪裡和作答紀錄只存在這台裝置。<br>態度比能力重要</footer>
+</main></div>
+<script src="../common/tex.js"></script><script src="../common/sims.js"></script><script src="sims-cl.js"></script><script src="../common/app.js"></script>
+</body></html>
