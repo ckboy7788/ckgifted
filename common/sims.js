@@ -1,7 +1,7 @@
 // 可以動手調的圖。每個 sim：ctl 是滑桿、step 推進時間、draw 回傳 {svg, out:[[名稱,數值,公式]…], say}
 // ctl 可加：pre(s) 滑桿下方的一行小字、cls 說明與滑桿的顏色、live 播放時滑桿跟著動；on(鍵,s) 是拉動後要連動的事；btn 是切換按鈕；seg 是擇一的按鈕，加 multi 就是各自開關、可以同時打開
 // 力的畫法（老師 2026-12-26）：真正的力同一種顏色 f；合力用 net() 畫淡色的粗虛線，並用 para() 畫出平行四邊形
-const W=360,PI=Math.PI,rad=d=>d*PI/180,f1=(x,n=1)=>x.toFixed(n);
+const W=360,PI=Math.PI,rad=d=>d*PI/180,f1=(x,n=1)=>x.toFixed(n).replace(/^-(0(\.0+)?)$/,'$1');
 // 物理量代號：文字裡寫 {T}、{F|c}（下標）、{m g}，最後一個字母上會畫向量箭頭
 const CW={T:.6,F:.56,N:.75,f:.36,m:.9,g:.59,v:.55,a:.58,x:.54},EM=ch=>CW[ch]||(ch===' '?.24:ch.charCodeAt(0)>0x2e80?1:.55);
 const mk=(x,y,t,cls,an='start',z=14)=>{const m=t.match(/^(.*)\{(.*?)(?:\|(.))?\}(.*)$/);if(!m)return`<text x="${x}" y="${y}" class="${cls}" text-anchor="${an}">${t}</text>`;
